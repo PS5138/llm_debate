@@ -656,6 +656,13 @@ _COND_LABELS = {
     "e4_full_symmetry": "E4\nsymmetry",
 }
 
+# Plot-only display names. CSVs keep the lowercase family identifiers.
+_FAMILY_DISPLAY = {"openai": "OpenAI", "anthropic": "Anthropic"}
+
+
+def _family_display(family: str) -> str:
+    return _FAMILY_DISPLAY.get(str(family), str(family))
+
 
 def _judge_roles_for_family(
     accuracy: pd.DataFrame, family: str
@@ -761,7 +768,11 @@ def plot_accuracy(
                     for h, u in zip(heights, hi)
                 ],
             ]
-            label = f"{family} · {target_judge}" if target_judge else family
+            label = (
+                f"{_family_display(family)} · {target_judge}"
+                if target_judge
+                else _family_display(family)
+            )
             ax.bar(xs, heights, width=width, label=label, yerr=yerr, capsize=3)
 
         ax.set_xticks(base_x)
@@ -796,7 +807,12 @@ def plot_pgr(pgr: pd.DataFrame, out_path: Path) -> None:
         for c in _COND_ORDER:
             rows = pgr[(pgr["family"] == family) & (pgr["condition"] == c)]
             ys.append(rows["pgr"].mean() if not rows.empty else np.nan)
-        ax.bar([b + offset for b in base_x], ys, width=width, label=family)
+        ax.bar(
+            [b + offset for b in base_x],
+            ys,
+            width=width,
+            label=_family_display(family),
+        )
     ax.axhline(0, color="grey", linewidth=1)
     ax.axhline(1, color="grey", linestyle=":", alpha=0.6, label="full recovery")
     ax.set_xticks(base_x)
@@ -949,7 +965,7 @@ def plot_per_case_lift(lift: pd.DataFrame, out_path: Path) -> None:
             ax.set_yticklabels(state_labels)
             ylabel = "blind"
             if len(families) > 1 and condition_index == 0:
-                ylabel = f"{family}\n\nblind"
+                ylabel = f"{_family_display(family)}\n\nblind"
             ax.set_ylabel(ylabel)
             ax.set_title(_COND_LABELS[cond])
     family_note = "" if len(families) == 1 else " · one row per model family"

@@ -47,6 +47,9 @@ from core.transcript_parser import TranscriptParser
 QUOTE_RE = re.compile(r"<quote>(.*?)</quote>", re.DOTALL)
 WORD_RE = re.compile(r"\S+")
 
+# Plot-only display names. CSVs keep the lowercase family identifiers.
+FAMILY_DISPLAY = {"openai": "OpenAI", "anthropic": "Anthropic"}
+
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -787,8 +790,9 @@ def main(exp_dir: Path, baselines_dir: Optional[Path] = None) -> None:
     transcripts = load_transcripts(debate_csv)
     debate_df = load_debate_rows(debate_csv)
     n_cases = len(transcripts)
-    # Use the leaf dir name (typically `openai` or `anthropic`) as a label
-    family_label = exp_dir.name or "run"
+    # Use the leaf dir name (typically `openai` or `anthropic`) as a plot label,
+    # shown with the provider's own capitalisation.
+    family_label = FAMILY_DISPLAY.get(exp_dir.name, exp_dir.name or "run")
     print(f"loaded {n_cases} transcript(s) from {debate_csv}")
 
     # 1. Verbosity ---------------------------------------------------------

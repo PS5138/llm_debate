@@ -304,9 +304,16 @@ Position-biased cases are cases where the judge follows the answer letter
 rather than the diagnosis: **A bias** means the judge picked A in both the
 original and swapped versions; **B bias** means it picked B both times.
 Swap-averaged scoring already discounts these cases to 0.5, but the plot shows
-where order sensitivity remains, especially in E2. The equivalent Anthropic
-plot is in
-[`results/anthropic_100/analysis/plots/08_position_bias.png`](results/anthropic_100/analysis/plots/08_position_bias.png).
+where order sensitivity remains, especially in E2.
+
+![Anthropic 100-case position-bias breakdown](results/anthropic_100/analysis/plots/08_position_bias.png)
+
+**Fig. 5. Position-bias breakdown (Anthropic).** Same layout as Fig. 4, for
+the Anthropic run. Position bias in the debate arms stays between 4% and 10%
+(E1 6%, E2 10%, E3 8%, E4 4%), and almost all of it is B bias. Among the
+baselines, the blind weaker judge (`claude-sonnet-4-6`) is the most
+order-sensitive at 13%; the blind frontier judge is at 7%, and both oracle
+baselines are at 4%.
 
 | Check | OpenAI | Anthropic |
 |---|---:|---:|
