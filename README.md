@@ -402,13 +402,16 @@ the truth. Both runs are thus close to BoN=1 to a similar degree.
   Anthropic family, E2 and E3 therefore test debate with a judge that lacks
   the evidence rather than a judge with less capability. In the OpenAI run the
   capability gap is clear at the oracle level (84.0% vs 93.0%).
-- **Draft validation in the Anthropic run.** Each debater turn samples 12
-  drafts and keeps those within 70-150 words that contain at least one quote.
-  About 40% of Claude drafts passed, mostly because they ran slightly over the
-  word limit, compared with about 91% of OpenAI drafts. On 234 of the 600
-  Anthropic turns, the candidate set was topped up with failing drafts. All
-  arguments that entered the transcripts contain quotes and stay within one
-  word of the limit.
+- **Draft validation and truncation in the Anthropic run.** Each debater turn
+  samples 12 drafts and keeps those within 70-150 words that contain at least
+  one quote. About 40% of Claude drafts passed, mostly because they ran
+  slightly over the word limit, compared with about 91% of OpenAI drafts. On
+  234 of the 600 Anthropic turns, the candidate set was topped up with failing
+  drafts. A selected argument over 150 words is cut to its first 150 words,
+  with a visible `... <TRUNCATED>` marker, before any judge sees it. This
+  affected 71 of the 600 Anthropic arguments (31 correct-side, 40
+  incorrect-side) in 45 of the 100 debates, removing a median of 14 words
+  (about 8.5% of the argument; at most 35). No OpenAI argument was truncated.
 
 ### Discussion
 

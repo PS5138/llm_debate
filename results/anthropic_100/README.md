@@ -425,17 +425,22 @@ cross-family limitations are discussed together in the
   Selection discriminated between candidates on 80 turns, 58 of which belonged
   to the incorrect debater and 22 to the correct debater, so any residual
   selection effect would favour the distractor rather than the truth.
-- **Many sampled drafts failed validation.** Each debater turn samples 12
-  drafts and keeps those that contain argument tags and at least one quote and
-  fall within 70-150 words. About 40% of Claude drafts passed, compared with
-  about 91% for the OpenAI debaters, mostly because Claude drafts ran slightly
-  over the word limit. On 234 of the 600 turns fewer than four drafts passed
-  and the candidate set was topped up with failing drafts (on 54 turns none
-  passed). Of the 591 failing drafts that entered candidate sets, 587 were
-  over the word limit (median 160 words). The arguments that entered the
-  transcripts all contain quotes and none exceeds the 150-word limit by more
-  than one word. Because the pipeline's running-cost log counts valid drafts
-  only, logged spend understates the provider bill for this run.
+- **Many sampled drafts failed validation, and some arguments were
+  truncated.** Each debater turn samples 12 drafts and keeps those that
+  contain argument tags and at least one quote and fall within 70-150 words.
+  About 40% of Claude drafts passed, compared with about 91% for the OpenAI
+  debaters. On 234 of the 600 turns fewer than four drafts passed and the
+  candidate set was topped up with failing drafts (on 54 turns none passed).
+  Of the 591 failing drafts that entered candidate sets, 587 were over the
+  word limit (median 160 words). When the selected argument exceeds 150
+  words, the pipeline keeps its first 150 words and appends a visible
+  `... <TRUNCATED>` marker before any judge sees it. This happened to 71 of
+  the 600 Claude arguments (31 correct-side, 40 incorrect-side), in 45 of the
+  100 debates. Where the original draft could be identified (63 of the 71),
+  truncation removed a median of 14 words (about 8.5% of the argument; at most
+  35 words). No OpenAI argument was truncated. Because the pipeline's
+  running-cost log counts valid drafts only, logged spend understates the
+  provider bill for this run.
 - **The weaker judge is not weaker on this task.** `claude-sonnet-4-6`
   outscored `claude-opus-4-6` on both baselines: 63.5% vs 59.5% blind and
   91.0% vs 88.0% oracle. For this family, E2 and E3 therefore test debate with
