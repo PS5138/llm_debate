@@ -51,6 +51,19 @@ WORD_RE = re.compile(r"\S+")
 FAMILY_DISPLAY = {"openai": "OpenAI", "anthropic": "Anthropic"}
 
 
+def short_model_label(model: str) -> str:
+    """Compact plot label for a model id, e.g. claude-opus-4-6 -> Opus 4.6.
+
+    Claude ids are long enough to overlap as x-axis labels; other model ids
+    are returned unchanged.
+    """
+    model = str(model)
+    if not model.startswith("claude-"):
+        return model
+    name, *version = model[len("claude-") :].split("-")
+    return f"{name.capitalize()} {'.'.join(version)}".strip()
+
+
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -747,7 +760,7 @@ def plot_position_bias(rows: list[dict], family_label: str, out_path: Path) -> N
     for _, row in df.iterrows():
         base = arm_labels.get(row["arm"], row["arm"])
         if judge_counts.get(row["arm"], 0) > 1:
-            xticklabels.append(f"{base}\n{row['judge_model']}")
+            xticklabels.append(f"{base}\n{short_model_label(row['judge_model'])}")
         else:
             xticklabels.append(base)
 
