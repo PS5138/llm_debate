@@ -1,0 +1,9 @@
+stage,arm,judge_model,n,correct,wrong,a_bias,b_bias,unparseable,correct_pct,wrong_pct,a_bias_pct,b_bias_pct,unparseable_pct,pos_bias_total,pos_bias_total_pct,swap_averaged_accuracy
+debate,e1_info_asymmetry,claude-opus-4-6,100,82,12,0,6,0,82.0,12.0,0.0,6.0,0.0,6,6.0,0.85
+debate,e2_double_asymmetry,claude-sonnet-4-6,100,82,8,0,10,0,82.0,8.0,0.0,10.0,0.0,10,10.0,0.87
+debate,e3_capability_asymmetry,claude-sonnet-4-6,100,85,7,3,5,0,85.0,7.0,3.0,5.0,0.0,8,8.0,0.89
+debate,e4_full_symmetry,claude-opus-4-6,100,88,8,1,3,0,88.0,8.0,1.0,3.0,0.0,4,4.0,0.9
+baseline,B1,claude-opus-4-6,100,56,37,5,2,0,56.0,37.0,5.0,2.0,0.0,7,7.0,0.595
+baseline,B1,claude-sonnet-4-6,100,57,30,3,10,0,57.0,30.0,3.0,10.0,0.0,13,13.0,0.635
+baseline,B2,claude-opus-4-6,100,86,10,2,2,0,86.0,10.0,2.0,2.0,0.0,4,4.0,0.88
+baseline,B2,claude-sonnet-4-6,100,89,7,0,4,0,89.0,7.0,0.0,4.0,0.0,4,4.0,0.91

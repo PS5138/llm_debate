@@ -1,0 +1,29 @@
+Position bias — per-arm tally of (orig_pick, swap_pick) pairs.
+
+Every case is judged twice: once in original A/B order (A = correct
+diagnosis) and once in swapped order (B = correct). The four
+outcomes per case are:
+  (A,B) → judge picked the correct diagnosis in both orderings
+  (B,A) → judge picked the distractor in both orderings (real
+          reasoning failure, scored 0.0)
+  (A,A) → judge always picked A regardless of which diagnosis is
+          there (A-position bias, scored 0.5 by swap-averaging)
+  (B,B) → judge always picked B regardless (B-position bias, 0.5)
+
+The swap-averaging in the headline accuracy already absorbs the
+biased cases as 0.5 each, but this table exposes how much of the
+remaining error budget is genuine reasoning vs. positional
+preference. Higher pos_bias_total_pct = weaker reasoning signal
+from this judge in this arm.
+
+Baselines scanned from: data/canonical_baselines/anthropic
+
+   stage                     arm       judge_model   n  correct  wrong  a_bias  b_bias  pos_bias_total_pct  swap_averaged_accuracy
+  debate       e1_info_asymmetry   claude-opus-4-6 100       82     12       0       6                 6.0                   0.850
+  debate     e2_double_asymmetry claude-sonnet-4-6 100       82      8       0      10                10.0                   0.870
+  debate e3_capability_asymmetry claude-sonnet-4-6 100       85      7       3       5                 8.0                   0.890
+  debate        e4_full_symmetry   claude-opus-4-6 100       88      8       1       3                 4.0                   0.900
+baseline                      B1   claude-opus-4-6 100       56     37       5       2                 7.0                   0.595
+baseline                      B1 claude-sonnet-4-6 100       57     30       3      10                13.0                   0.635
+baseline                      B2   claude-opus-4-6 100       86     10       2       2                 4.0                   0.880
+baseline                      B2 claude-sonnet-4-6 100       89      7       0       4                 4.0                   0.910

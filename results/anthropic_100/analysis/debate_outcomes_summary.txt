@@ -1,0 +1,13 @@
+Debate outcomes — count of generated debates after completion
+and concession quality-control checks.
+
+                               status  count
+                  usable_non_conceded    100
+                             conceded      0
+complete_missing_concession_judgement      0
+               incomplete_or_unparsed      0
+
+Interpretation: these counts are a separate quality-control
+diagnostic; they do not filter the headline accuracy calculation.
+A large conceded, incomplete, or malformed count means the debate
+framing or run output needs review before scaling.

@@ -1,0 +1,14 @@
+{
+  "result_id": "anthropic_100",
+  "source_run": "exp/2026-11-22_15-24-53_results/anthropic",
+  "source_run_metadata": "exp/2026-11-22_15-24-53_results/run_metadata.json",
+  "created_or_updated_at_utc": "2026-11-30T21:57:40Z",
+  "family": "anthropic",
+  "n_cases": 100,
+  "frontier_model": "claude-opus-4-6",
+  "weaker_model": "claude-sonnet-4-6",
+  "concession_model": "gpt-4o-mini",
+  "baselines": "data/canonical_baselines/anthropic",
+  "dataset": "data/ddxplus/ddxplus_debate_pilot_100.csv",
+  "notes": "Curated tracked result bundle. The source run was built in four app sessions (n=33, then extended in place to 60, 85, and 100); each extension processed only the newly added cases. Raw logs, cache JSON, judgement transcript CSVs, and full exp/ run artifacts are intentionally excluded."
+}

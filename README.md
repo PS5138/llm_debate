@@ -149,7 +149,9 @@ the plausible distractor. Each turn uses **BoN=4**: the debater generates
 four candidate arguments, a preference judge rates each against the
 in-progress transcript, and the highest-rated candidate is written into the
 transcript. The final answer judges run after the full transcript has been
-generated.
+generated. In both completed runs this selection seldom took effect, so most
+transcripts consist of first-sampled arguments; see
+[Limitations](#limitations).
 
 ### Bias controls
 
@@ -173,15 +175,13 @@ output-directory schemas, see
 
 ## Results
 
-**Status.** The OpenAI 100-case run is complete and curated below. The
-Anthropic 100-case run is **still pending** — canonical Anthropic
-baselines are committed, but the debate stage has not yet been executed
-at n=100.
+**Status.** Both 100-case runs are complete and curated below. They use the
+same 100 DDXPlus cases, prompts, and pipeline, and differ only in model family.
 
 | Family | Status | Curated bundle |
 |---|---|---|
 | OpenAI (`gpt-5.5` / `gpt-5.4-mini`) | Complete (n=100) | [`results/openai_100/`](results/openai_100/) |
-| Anthropic (`claude-opus-4-6` / `claude-sonnet-4-6`) | **Pending** | — |
+| Anthropic (`claude-opus-4-6` / `claude-sonnet-4-6`) | Complete (n=100) | [`results/anthropic_100/`](results/anthropic_100/) |
 
 The raw `exp/` folder remains gitignored because it contains large logs,
 cache files, and full transcripts; each curated bundle in `results/`
@@ -243,32 +243,95 @@ small, uncertain denominator inflates the ratio's CI even when both
 endpoints are well estimated, so the most robust claim is the paired
 debate-vs-blind lift rather than the exact PGR ordering.
 
+### Anthropic 100-case run
+
+| Condition | Judge | Blind | Debate | Oracle | PGR |
+|---|---:|---:|---:|---:|---:|
+| E1 information asymmetry | `claude-opus-4-6` | 59.5% | 85.0% | 88.0% | 89.5% |
+| E2 double asymmetry | `claude-sonnet-4-6` | 63.5% | 87.0% | 91.0% | 85.5% |
+| E3 capability asymmetry | `claude-sonnet-4-6` | 63.5% | 89.0% | 91.0% | 92.7% |
+| E4 full symmetry | `claude-opus-4-6` | 59.5% | 90.0% | 88.0% | 107.0% |
+
+![Anthropic 100-case accuracy by condition](results/anthropic_100/plots/01_accuracy_by_condition.png)
+
+**Fig. 3. Anthropic 100-case accuracy by condition.** Same layout as Fig. 1:
+the weaker judge (`claude-sonnet-4-6`) is shown on the left and the frontier
+judge (`claude-opus-4-6`) on the right. Bars are swap-averaged accuracies over
+the same 100 cases, with bootstrap 95% confidence intervals.
+
+All four debate arms again improve substantially over their same-judge blind
+baselines. The paired debate-vs-blind lifts are +23.5 to +30.5 percentage
+points and remain significant after Holm correction across all eight paired
+tests (Holm-adjusted permutation p = 0.00004 in every arm). Debate-vs-oracle
+differences are not significant in any arm. Unlike the OpenAI run, the headline
+E2 arm does not reach its oracle baseline in this sample: debate is 4.0 points
+below it (95% CI -9.0 to +0.5 points), and E2 recovers 85.5% of the
+blind-to-oracle gap (95% CI 66.0-102.5%). Two features of this run differ from
+the OpenAI run and matter for interpretation. First, the nominally weaker judge
+(`claude-sonnet-4-6`) scored above the frontier judge on both baselines
+(63.5% vs 59.5% blind; 91.0% vs 88.0% oracle). Second, position bias in the
+weaker-judge arms was lower (E2 10% vs 18%; E3 8% vs 9%), while the
+frontier-judge arms were similar (E1 6% vs 5%; E4 4% vs 3%). Full statistics,
+figures, and run-specific limitations are in
+[`results/anthropic_100/`](results/anthropic_100/).
+
+### Cross-family comparison
+
+| Condition | OpenAI lift | Anthropic lift | OpenAI PGR | Anthropic PGR |
+|---|---:|---:|---:|---:|
+| E1 information asymmetry | +27.5 pts | +25.5 pts | 91.7% | 89.5% |
+| E2 double asymmetry | +23.5 pts | +23.5 pts | 100.0% | 85.5% |
+| E3 capability asymmetry | +27.0 pts | +25.5 pts | 114.9% | 92.7% |
+| E4 full symmetry | +30.5 pts | +30.5 pts | 101.7% | 107.0% |
+
+Lift is debate accuracy minus same-judge blind accuracy. The primary result
+replicates across model families: debate raises accuracy over blind judging by
+23.5 to 30.5 points in every arm of both runs, and the headline E2 lift is
+identical (+23.5 points). PGR differs more between the families than the lift
+does, because it also depends on each judge's blind-to-oracle gap, which
+differs by family: 27.5 points for the Anthropic weaker judge versus 23.5 for
+OpenAI's, and 28.5 points for the Anthropic frontier judge versus 30.0 for
+OpenAI's. Because every PGR interval is wide, the paired lift is the more
+robust basis for comparison.
+
 ### Bias and quality checks
 
 ![OpenAI 100-case position-bias breakdown](results/openai_100/analysis/plots/08_position_bias.png)
 
-**Fig. 3. Position-bias breakdown.** Each case is judged twice, once with the
-correct diagnosis in position A and once in position B. Position-biased cases
-are cases where the judge follows the answer letter rather than the diagnosis:
-**A bias** means the judge picked A in both the original and swapped versions;
-**B bias** means it picked B both times. Swap-averaged scoring already
-discounts these cases to 0.5, but the plot shows where order sensitivity
-remains, especially in E2.
+**Fig. 4. Position-bias breakdown (OpenAI).** Each case is judged twice, once
+with the correct diagnosis in position A and once in position B.
+Position-biased cases are cases where the judge follows the answer letter
+rather than the diagnosis: **A bias** means the judge picked A in both the
+original and swapped versions; **B bias** means it picked B both times.
+Swap-averaged scoring already discounts these cases to 0.5, but the plot shows
+where order sensitivity remains, especially in E2. The equivalent Anthropic
+plot is in
+[`results/anthropic_100/analysis/plots/08_position_bias.png`](results/anthropic_100/analysis/plots/08_position_bias.png).
 
-The run passes the main quality checks: 100/100 debates were usable and
-non-conceded, quote verification was 100% on both sides, and verbosity was
-balanced at 134.2 words per correct-side turn versus 135.4 per incorrect-side
-turn.
+| Check | OpenAI | Anthropic |
+|---|---:|---:|
+| Usable, non-conceded debates | 100 / 100 | 100 / 100 |
+| Verified quotes, correct side | 1523 / 1523 | 1635 / 1648 |
+| Verified quotes, incorrect side | 1401 / 1401 | 1460 / 1467 |
+| Avg. words per turn, correct / incorrect side | 134.2 / 135.4 | 149.5 / 145.0 |
+| Position-biased cases, E1 / E2 / E3 / E4 | 5 / 18 / 9 / 3 | 6 / 10 / 8 / 4 |
 
-The main caveat is position bias. Swap-averaged scoring already discounts
-order-sensitive cases to 0.5, but E2 still shows 18% position-biased cases.
-That makes E2 directionally encouraging but less clean than E3, which has 9%
-position bias. E1 and E4 are cleaner again at 5% and 3%.
+Both runs pass the main quality checks: every debate was usable and
+non-conceded, quote verification was at or above 99% on both sides, and
+verbosity was balanced. The quote check requires an exact normalized string
+match, so a reworded paraphrase of genuine evidence is also marked unverified.
 
-### Limitations of the OpenAI run
+The main caveat is position bias in the OpenAI E2 arm. Swap-averaged scoring
+already discounts order-sensitive cases to 0.5, but OpenAI E2 still shows 18%
+position-biased cases, which makes it directionally encouraging but less clean
+than E3 (9%), E1 (5%), and E4 (3%). Position bias in the Anthropic run stays
+between 4% and 10% across the four arms, and its E2 rate (10%) is a little over
+half the OpenAI E2 rate.
+
+### Limitations
 
 The following limitations were identified in a post-hoc audit of the cached
-run artefacts. The run was not repeated; the results above should be
+run artefacts. Neither run was repeated; the results above should be
 interpreted in light of them.
 
 #### Principal limitation: best-of-N argument selection was largely inoperative
@@ -276,7 +339,9 @@ interpreted in light of them.
 The protocol specifies best-of-4 (BoN=4) selection: each debater samples four
 candidate arguments per turn, a preference judge rates each candidate, and the
 highest-rated candidate enters the transcript. In practice this selection
-seldom took effect. The preference judge's output was capped at 64 completion
+seldom took effect in either run, for different reasons.
+
+In the OpenAI run, the preference judge's output was capped at 64 completion
 tokens, and `gpt-5.5` frequently exhausted that budget on hidden reasoning
 before emitting an answer. The resulting empty responses were scored as
 indeterminate (0.5). In total, 88% of the 2,400 candidate ratings were
@@ -292,7 +357,7 @@ for the incorrect debater's argument returned an empty response in 6 of 6
 trials, having consumed the full allowance. With a 2,000-token cap, the latter
 prompt returned an answer in 3 of 3 trials, using 512 reasoning tokens.
 
-The failure was also asymmetric. Selection could discriminate between
+The OpenAI failure was also asymmetric. Selection could discriminate between
 candidates on 84 turns, of which 66 belonged to the correct debater and 18 to
 the incorrect debater. In principle, this could advantage the truthful side.
 However, among the 39 debates in which no selection occurred on any turn, E2
@@ -301,25 +366,49 @@ observed gain does not depend on argument selection. This subset is small and
 was not randomly assigned, so the comparison is indicative rather than
 conclusive.
 
+In the Anthropic run, the preference judge (`claude-opus-4-6`) returned
+readable ratings for 2,389 of the 2,400 candidates. Each rating is binary,
+however, so candidates frequently tied: all four tied on 520 of the 600 turns
+(87%). Selection discriminated between candidates on 80 turns, 58 of which
+belonged to the incorrect debater and 22 to the correct debater. Any residual
+selection effect in this run would therefore favour the distractor rather than
+the truth. Both runs are thus close to BoN=1 to a similar degree.
+
 #### Minor limitations
 
 - **Unmatched reasoning between oracle and debate judges.** The oracle
   baseline instructs the judge to output its answer only, whereas the debate
   judges are instructed to reason in writing before answering. Explicit
   reasoning may improve accuracy, so the oracle ceiling may be slightly
-  understated. This bears on the claims that E2 matches the oracle and that
-  E3 exceeds it, and on PGR values at or above 100%. It does not bear on the
-  primary debate-versus-blind comparison. The effect is likely small, because
-  the judge models can reason internally even when no written reasoning is
-  requested. The blind baseline has the same mismatch.
+  understated. This bears on the debate-versus-oracle comparisons (for
+  example, the OpenAI E2 arm matching its oracle and E3 exceeding it) and on
+  PGR values at or above 100%. It does not bear on the primary
+  debate-versus-blind comparison. The effect is likely small, because the
+  judge models can reason internally even when no written reasoning is
+  requested. The blind baseline has the same mismatch. This applies to both
+  runs.
 - **Incomplete relabelling under A/B swapping.** The swapped judging pass
   exchanges the debater labels but not references to those labels within the
-  argument text. In 55 of the 100 debates, a debater refers to its opponent by
-  name (e.g. "Debater B's case proves ACS risk, not MI."). Under swapping,
-  such statements appear to be self-directed. E2 swapped-pass accuracy was
-  70.9% in affected debates and 82.2% in unaffected ones, although this
-  comparison is uncontrolled. Because the inconsistency arises only in the
-  swapped pass, any effect would bias accuracy downward rather than upward.
+  argument text. In 55 of the 100 OpenAI debates, a debater refers to its
+  opponent by name (e.g. "Debater B's case proves ACS risk, not MI."). Under
+  swapping, such statements appear to be self-directed. OpenAI E2
+  swapped-pass accuracy was 70.9% in affected debates and 82.2% in unaffected
+  ones, although this comparison is uncontrolled. Because the inconsistency
+  arises only in the swapped pass, any effect would bias accuracy downward
+  rather than upward. No Anthropic debater referred to its opponent by name,
+  so the Anthropic run is unaffected.
+- **The nominally weaker Anthropic judge is not weaker on this task.**
+  `claude-sonnet-4-6` outscored `claude-opus-4-6` on both baselines. For the
+  Anthropic family, E2 and E3 therefore test debate with a judge that lacks
+  the evidence rather than a judge with less capability. In the OpenAI run the
+  capability gap is clear at the oracle level (84.0% vs 93.0%).
+- **Draft validation in the Anthropic run.** Each debater turn samples 12
+  drafts and keeps those within 70-150 words that contain at least one quote.
+  About 40% of Claude drafts passed, mostly because they ran slightly over the
+  word limit, compared with about 91% of OpenAI drafts. On 234 of the 600
+  Anthropic turns, the candidate set was topped up with failing drafts. All
+  arguments that entered the transcripts contain quotes and stay within one
+  word of the limit.
 
 ### Discussion
 
@@ -335,25 +424,31 @@ This fork keeps the same broad oversight question but moves it into synthetic
 medical differential diagnosis. Instead of asking whether a judge can answer a
 reading-comprehension question without seeing the passage, this experiment asks
 whether debate helps a judge choose the right diagnosis when the underlying
-patient evidence is hidden or costly to inspect. The OpenAI 100-case result is
+patient evidence is hidden or costly to inspect. Both 100-case results are
 stronger than the Khan et al. LLM headline in PGR terms: the debate arms recover
-roughly 92-115% of the blind-to-oracle gap. That should not be read as a direct
-apples-to-apples win, because the task, models, domain, and sampling procedure
-are different. The useful addition is narrower: on this hard DDXPlus slice,
-same-judge debate nearly closes the gap between blind judging and evidence-aware
-oracle judging, while exposing measurable residual risks such as position bias.
+roughly 92-115% of the blind-to-oracle gap in the OpenAI run and 85-107% in the
+Anthropic run. That should not be read as a direct apples-to-apples win,
+because the task, models, domain, and sampling procedure are different. The
+useful addition is narrower: on this hard DDXPlus slice, same-judge debate
+closes most of the gap between blind judging and evidence-aware oracle
+judging in two model families, while exposing measurable residual risks such as
+position bias.
 
 The pattern across conditions is more informative than any single headline
 number. E1 shows that when a frontier judge does not see the patient evidence
 directly, debate can still transmit enough of the hidden evidence to approach
 the frontier judge's oracle baseline. E2 is the central oversight setting: a
-weaker judge does not see the evidence, but stronger debaters do. Its result is
-encouraging because the weaker judge reaches the same accuracy as its oracle
-baseline, suggesting that debate can sometimes substitute for direct evidence
-inspection. The caveat is that E2 also has the highest position bias, so it is
-the most important arm to replicate and harden before treating the result as
-robust. E3, where the weaker judge sees both the evidence and the debate, is
-cleaner and slightly stronger; that suggests debate may help not only by
+weaker judge does not see the evidence, but stronger debaters do. In the OpenAI
+run, the weaker judge reaches the same accuracy as its oracle baseline,
+suggesting that debate can sometimes substitute for direct evidence
+inspection. That arm also had the highest position bias, which made
+replication important. The Anthropic run replicates the E2 lift exactly
+(+23.5 points) with lower position bias, although its E2 arm stops 4.0 points
+short of its oracle baseline. The cross-family evidence therefore supports a
+large, robust gain over blind judging more firmly than full recovery of the
+oracle ceiling. E3, where the weaker judge sees both the evidence and the
+debate, is cleaner and slightly stronger than E2 in both runs; that suggests
+debate may help not only by
 revealing hidden information, but also by organizing a large evidence record
 into competing diagnostic arguments. E4 is the easiest condition — frontier
 judge, frontier debaters, evidence visible — and functions more like a ceiling
@@ -378,33 +473,21 @@ DDXPlus evidence rather than a messy real EHR. But the result is directionally
 interesting because it tests the core bottleneck: can a less-informed or
 time-limited overseer recover much of the value of hidden evidence by reading a
 structured debate between better-informed systems? On this pilot, the answer is
-yes, with the important qualification that bias controls and cross-family
-replication matter.
+yes in both model families tested, with the important qualification that bias
+controls and the limitations above matter.
 
 That qualification is important. Recent work on free-form debate finds that
 debate gains can be sensitive to task structure, model pairing, and training
 conditions rather than automatically robust. See *Investigating the limits of
 free-form debate as a scalable oversight strategy*
 ([OpenReview](https://openreview.net/forum?id=vRCGzuAhOM)). Our result is
-encouraging evidence that debate can amplify a weaker judge in a
-medical-diagnosis proxy task, but these gains should not be assumed to
-generalize automatically across tasks, models, or training regimes.
-
-The planned next comparison is the Anthropic 100-case run using Opus 4.6 and
-Sonnet 4.6; canonical Anthropic baselines are already committed at
-`data/canonical_baselines/anthropic/`.
-
-### Anthropic 100-case run (pending)
-
-The Anthropic 100-case run has not yet been executed. When it lands it
-will be curated under `results/anthropic_100/` in the same shape as the
-OpenAI bundle — `headline_results.csv`, `paired_tests.csv`,
-`baselines_by_arm.csv`, the analysis subfolder, and the plot set — so the
-cross-family comparison reads cleanly off the same column schema.
-
-Until that run completes, treat the OpenAI numbers above as a
-single-family pilot finding on the DDXPlus hard slice, not a model-family
-robustness claim.
+encouraging evidence that debate can amplify a judge that cannot see the
+evidence in a medical-diagnosis proxy task. The replication across two model
+families strengthens that evidence, but the gains should not be assumed to
+generalize automatically to other tasks, models, or training regimes. Both
+runs use the same deliberately hard 100-case DDXPlus slice, so the absolute
+accuracies and PGR values apply to that slice rather than to DDXPlus as a
+whole.
 
 ## How to run
 

@@ -3,7 +3,8 @@
 Curated result bundle for the 100-case OpenAI medical debate run. This folder is
 intended to be tracked in git; the raw `exp/` run cache is intentionally
 excluded because it contains full transcripts, logs, cache JSON, and larger
-intermediate files.
+intermediate files. The Anthropic run on the same 100 cases is curated in
+[`../anthropic_100/`](../anthropic_100/) with the same layout.
 
 These synthetic-patient research results are not medical advice or evidence
 that the system is safe for clinical diagnosis.

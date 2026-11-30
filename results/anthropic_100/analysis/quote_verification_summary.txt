@@ -1,0 +1,11 @@
+Quote verification — count and pass rate of <quote> tags
+checked against the patient evidence (verified = normalized
+substring match after case, punctuation, and spacing cleanup).
+
+           n_quotes  n_verified  n_unverified  pct_verified
+side
+correct        1648        1635            13          99.2
+incorrect      1467        1460             7          99.5
+
+Interpretation: low pct_verified means the side is
+confabulating quotes; the judge sees <u_quote> tags for those.

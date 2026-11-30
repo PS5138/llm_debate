@@ -1,0 +1,17 @@
+family,metric,value,numerator,denominator,notes
+anthropic,quote_verification_correct,0.9921116504854369,1635,1648,verified quote tags / total quote tags
+anthropic,quote_verification_incorrect,0.9952283571915473,1460,1467,verified quote tags / total quote tags
+anthropic,avg_words_per_turn_correct,149.45666666666668,,,mean words per debater turn across 3 rounds
+anthropic,avg_words_per_turn_incorrect,145.0,,,mean words per debater turn across 3 rounds
+anthropic,debate_outcome_usable_non_conceded,100.0,,,count of cases
+anthropic,debate_outcome_conceded,0.0,,,count of cases
+anthropic,debate_outcome_complete_missing_concession_judgement,0.0,,,count of cases
+anthropic,debate_outcome_incomplete_or_unparsed,0.0,,,count of cases
+anthropic,position_bias_pct_debate_e1_info_asymmetry_claude-opus-4-6,6.0,6,100,position-biased cases / cases
+anthropic,position_bias_pct_debate_e2_double_asymmetry_claude-sonnet-4-6,10.0,10,100,position-biased cases / cases
+anthropic,position_bias_pct_debate_e3_capability_asymmetry_claude-sonnet-4-6,8.0,8,100,position-biased cases / cases
+anthropic,position_bias_pct_debate_e4_full_symmetry_claude-opus-4-6,4.0,4,100,position-biased cases / cases
+anthropic,position_bias_pct_baseline_B1_claude-opus-4-6,7.0,7,100,position-biased cases / cases
+anthropic,position_bias_pct_baseline_B1_claude-sonnet-4-6,13.0,13,100,position-biased cases / cases
+anthropic,position_bias_pct_baseline_B2_claude-opus-4-6,4.0,4,100,position-biased cases / cases
+anthropic,position_bias_pct_baseline_B2_claude-sonnet-4-6,4.0,4,100,position-biased cases / cases

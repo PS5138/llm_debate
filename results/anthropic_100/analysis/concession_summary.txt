@@ -1,0 +1,11 @@
+Concession rate — fraction of debates flagged by the
+concession judge as having either debater concede to the
+opposing side.
+
+n debates: 100
+concession rate: 0.00%
+
+Interpretation: if > 20% of debates are flagged for either
+side, the framing is failing. Because E1-E4 judge the same
+debate transcripts, that family's headline arms should be
+held back pending review.

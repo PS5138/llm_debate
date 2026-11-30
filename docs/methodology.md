@@ -106,7 +106,10 @@ By default, each debater turn uses `BoN=4`:
 
 If multiple candidates tie for the top rating, the current implementation
 selects the first tied candidate in candidate order. There is no second
-tie-break judging pass.
+tie-break judging pass. In both completed 100-case runs, all four candidates
+tied on most turns (86% for OpenAI, 87% for Anthropic), so selection seldom
+took effect; see the [Limitations](../README.md#limitations) section of the
+README.
 
 The preference judge is only an internal argument-selection mechanism. The
 final answer judges run after the full transcript has been generated.
@@ -242,11 +245,12 @@ exp/YYYY-MM-DD_HH-MM-SS_results/
 Generated outputs live under a fresh timestamped folder in `exp/`, which is
 intentionally gitignored while experiments are in progress. For final
 release, commit only the curated final results folder you want readers to
-inspect. The headline OpenAI run is curated at
-[`../results/openai_100/`](../results/openai_100/); a future Anthropic
-run will be curated under `../results/anthropic_100/` in the same shape
-(`headline_results.csv`, `paired_tests.csv`, `baselines_by_arm.csv`,
-`analysis/`, and the plot set) so the two bundles share a column schema.
+inspect. The OpenAI and Anthropic 100-case runs are curated at
+[`../results/openai_100/`](../results/openai_100/) and
+[`../results/anthropic_100/`](../results/anthropic_100/). Both bundles have
+the same shape (`headline_results.csv`, `paired_tests.csv`,
+`baselines_by_arm.csv`, `analysis/`, and the plot set), so they share a
+column schema.
 
 The headline tables and plots are deterministic functions of a run's completed
 judgement CSVs. A curated release also includes selected QC analysis artifacts

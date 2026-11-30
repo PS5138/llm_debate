@@ -1,0 +1,5 @@
+family,arm,judge_model,n_cases,acc_mean,ci_lo,ci_hi
+anthropic,B1,claude-opus-4-6,100,0.595,0.5,0.685
+anthropic,B1,claude-sonnet-4-6,100,0.635,0.55,0.72
+anthropic,B2,claude-opus-4-6,100,0.88,0.815,0.935
+anthropic,B2,claude-sonnet-4-6,100,0.91,0.855,0.96

@@ -1,0 +1,5 @@
+family,condition,label,judge_model,n_cases,blind_acc,blind_ci_lo,blind_ci_hi,debate_acc,debate_ci_lo,debate_ci_hi,oracle_acc,oracle_ci_lo,oracle_ci_hi,pgr,pgr_ci_lo,pgr_ci_hi
+anthropic,e1_info_asymmetry,E1 info asymmetry,claude-opus-4-6,100,0.595,0.5,0.685,0.85,0.78,0.915,0.88,0.815,0.935,0.894736842105263,0.6739130434782608,1.1320754716981134
+anthropic,e2_double_asymmetry,E2 double asymmetry,claude-sonnet-4-6,100,0.635,0.55,0.72,0.87,0.81,0.925,0.91,0.855,0.96,0.8545454545454544,0.6603773584905662,1.0250000000000001
+anthropic,e3_capability_asymmetry,E3 capability asymmetry,claude-sonnet-4-6,100,0.635,0.55,0.72,0.89,0.835,0.94,0.91,0.855,0.96,0.9272727272727272,0.7916666666666665,1.05
+anthropic,e4_full_symmetry,E4 full symmetry,claude-opus-4-6,100,0.595,0.5,0.685,0.9,0.84,0.95,0.88,0.815,0.935,1.0701754385964912,0.8749999999999999,1.326086956521739
