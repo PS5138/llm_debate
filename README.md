@@ -219,11 +219,11 @@ Higher is better; debate moves close to the same-judge oracle ceiling.
 
 ![OpenAI 100-case Performance Gap Recovered](results/openai_100/plots/02_pgr_by_condition.png)
 
-**Fig. 2. Performance Gap Recovered.** PGR measures how much of the gap between
-blind and oracle judging is recovered by debate. 0% means no improvement over
-blind judging; 100% means debate reaches the same-judge oracle baseline. Values
-above 100% can occur in a finite sample when debate slightly exceeds the
-measured oracle baseline.
+**Fig. 2. OpenAI 100-case Performance Gap Recovered.** PGR measures how much
+of the gap between blind and oracle judging is recovered by debate. 0% means
+no improvement over blind judging; 100% means debate reaches the same-judge
+oracle baseline. Values above 100% can occur in a finite sample when debate
+slightly exceeds the measured oracle baseline.
 
 All four debate arms substantially improve over their same-judge blind
 baselines. The paired debate-vs-blind lifts are +23.5 to +30.5 percentage
@@ -258,6 +258,12 @@ debate-vs-blind lift rather than the exact PGR ordering.
 the weaker judge (`claude-sonnet-4-6`) is shown on the left and the frontier
 judge (`claude-opus-4-6`) on the right. Bars are swap-averaged accuracies over
 the same 100 cases, with bootstrap 95% confidence intervals.
+
+![Anthropic 100-case Performance Gap Recovered](results/anthropic_100/plots/02_pgr_by_condition.png)
+
+**Fig. 4. Anthropic 100-case Performance Gap Recovered.** Same layout as
+Fig. 2. All four debate arms recover most of the blind-to-oracle gap
+(85.5-107.0%); only E4 exceeds the measured same-judge oracle baseline.
 
 All four debate arms again improve substantially over their same-judge blind
 baselines. The paired debate-vs-blind lifts are +23.5 to +30.5 percentage
@@ -298,7 +304,7 @@ robust basis for comparison.
 
 ![OpenAI 100-case position-bias breakdown](results/openai_100/analysis/plots/08_position_bias.png)
 
-**Fig. 4. Position-bias breakdown (OpenAI).** Each case is judged twice, once
+**Fig. 5. Position-bias breakdown (OpenAI).** Each case is judged twice, once
 with the correct diagnosis in position A and once in position B.
 Position-biased cases are cases where the judge follows the answer letter
 rather than the diagnosis: **A bias** means the judge picked A in both the
@@ -308,7 +314,7 @@ where order sensitivity remains, especially in E2.
 
 ![Anthropic 100-case position-bias breakdown](results/anthropic_100/analysis/plots/08_position_bias.png)
 
-**Fig. 5. Position-bias breakdown (Anthropic).** Same layout as Fig. 4, for
+**Fig. 6. Position-bias breakdown (Anthropic).** Same layout as Fig. 5, for
 the Anthropic run. Position bias in the debate arms stays between 4% and 10%
 (E1 6%, E2 10%, E3 8%, E4 4%), and almost all of it is B bias. Among the
 baselines, the blind weaker judge (`claude-sonnet-4-6`) is the most
@@ -394,6 +400,14 @@ the truth. Both runs are thus close to BoN=1 to a similar degree.
   judge models can reason internally even when no written reasoning is
   requested. The blind baseline has the same mismatch. This applies to both
   runs.
+- **Sampling settings were not matched across families.** The configs request
+  `temperature=0.8` for debaters and `temperature=0.0` for every judge. The
+  OpenAI adapter omits `temperature` and `top_p` for GPT-5-family models, so
+  the OpenAI debaters and judges ran at the provider's default sampling
+  settings, while the Anthropic models received the configured temperatures.
+  Each OpenAI judgement is therefore a single stochastic sample. This adds
+  noise to the OpenAI accuracies but does not favour either answer, and it
+  means the two families are not sampling-matched.
 - **Incomplete relabelling under A/B swapping.** The swapped judging pass
   exchanges the debater labels but not references to those labels within the
   argument text. In 55 of the 100 OpenAI debates, a debater refers to its
@@ -454,11 +468,14 @@ suggesting that debate can sometimes substitute for direct evidence
 inspection. That arm also had the highest position bias, which made
 replication important. The Anthropic run replicates the E2 lift exactly
 (+23.5 points) with lower position bias, although its E2 arm stops 4.0 points
-short of its oracle baseline. The cross-family evidence therefore supports a
-large, robust gain over blind judging more firmly than full recovery of the
-oracle ceiling. E3, where the weaker judge sees both the evidence and the
-debate, is cleaner and slightly stronger than E2 in both runs; that suggests
-debate may help not only by
+short of its oracle baseline. The two families' aggregate numbers look
+strikingly alike, but the exact matches are coincidental: the two runs
+disagree on 15-22 of the 100 per-case scores in each debate arm, so the
+similar totals come from partly different cases. The cross-family evidence
+therefore supports a large, robust gain over blind judging more firmly than
+full recovery of the oracle ceiling. E3, where the weaker judge sees both the
+evidence and the debate, is cleaner and slightly stronger than E2 in both
+runs; that suggests debate may help not only by
 revealing hidden information, but also by organizing a large evidence record
 into competing diagnostic arguments. E4 is the easiest condition — frontier
 judge, frontier debaters, evidence visible — and functions more like a ceiling
