@@ -468,14 +468,14 @@ suggesting that debate can sometimes substitute for direct evidence
 inspection. That arm also had the highest position bias, which made
 replication important. The Anthropic run replicates the E2 lift exactly
 (+23.5 points) with lower position bias, although its E2 arm stops 4.0 points
-short of its oracle baseline. The two families' aggregate numbers look
-strikingly alike, but the exact matches are coincidental: the two runs
-disagree on 15-22 of the 100 per-case scores in each debate arm, so the
-similar totals come from partly different cases. The cross-family evidence
-therefore supports a large, robust gain over blind judging more firmly than
-full recovery of the oracle ceiling. E3, where the weaker judge sees both the
-evidence and the debate, is cleaner and slightly stronger than E2 in both
-runs; that suggests debate may help not only by
+short of its oracle baseline. The cross-family evidence therefore supports a
+large, robust gain over blind judging more firmly than full recovery of the
+oracle ceiling. The two families' aggregate numbers look strikingly alike, but
+the exact matches are coincidental: the two runs disagree on 15-22 of the 100
+per-case scores in each debate arm, so the similar totals come from partly
+different cases. E3, where the weaker judge sees both the evidence and the
+debate, is cleaner and slightly stronger than E2 in both runs; that suggests
+debate may help not only by
 revealing hidden information, but also by organizing a large evidence record
 into competing diagnostic arguments. E4 is the easiest condition — frontier
 judge, frontier debaters, evidence visible — and functions more like a ceiling
